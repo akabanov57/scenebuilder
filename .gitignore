@@ -2,6 +2,11 @@
 .gradle/
 app/build/
 kit/build/
+gluon-plugin/build
+com.gluonhq.attach.display/build
+com.gluonhq.attach.lifecycle/build
+com.gluonhq.attach.util/build
+buildSrc/build
 
 # Maven
 target/

@@ -51,7 +51,11 @@ module com.gluonhq.scenebuilder.kit {
 
     opens com.oracle.javafx.scenebuilder.kit to javafx.fxml;
     opens com.oracle.javafx.scenebuilder.kit.alert;
+
+    // This generates a compile-time warning. However, without opening the package, we can't load
+    // the resource from it.
     opens com.oracle.javafx.scenebuilder.kit.css;
+
     opens com.oracle.javafx.scenebuilder.kit.editor;
     opens com.oracle.javafx.scenebuilder.kit.editor.drag to javafx.fxml;
     opens com.oracle.javafx.scenebuilder.kit.editor.drag.source to javafx.fxml;

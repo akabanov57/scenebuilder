@@ -36,10 +36,13 @@ module com.gluonhq.scenebuilder.gluon.plugin {
     requires com.gluonhq.charm.glisten;
     requires com.gluonhq.attach.display;
 
+    // This generates a compile-time warning. However, without opening the package, we can't load
+    // the resource from it.
     opens com.gluonhq.scenebuilder.plugins.css;
     opens com.gluonhq.scenebuilder.plugins.editor.images.nodeicons to com.gluonhq.scenebuilder.kit;
-    opens com.gluonhq.scenebuilder.plugins.hierarchy to com.gluonhq.scenebuilder.kit;
     opens com.gluonhq.scenebuilder.plugins.library.builtin to com.gluonhq.scenebuilder.kit;
+
+    opens com.gluonhq.scenebuilder.plugins.hierarchy to com.gluonhq.scenebuilder.kit;
 
     provides com.oracle.javafx.scenebuilder.kit.editor.ExternalThemeProvider with com.gluonhq.scenebuilder.plugins.GluonExternalThemeProvider;
     provides com.oracle.javafx.scenebuilder.kit.library.ExternalSectionProvider with com.gluonhq.scenebuilder.plugins.GluonSectionProvider;

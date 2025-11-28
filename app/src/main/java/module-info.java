@@ -31,20 +31,12 @@
  */
 
 module com.gluonhq.scenebuilder.app {
-    requires javafx.web;
-    requires javafx.fxml;
-    requires javafx.media;
-    requires javafx.swing;
     requires transitive com.gluonhq.scenebuilder.kit;
     requires transitive com.gluonhq.scenebuilder.gluon.plugin;
+    requires java.desktop;
     requires java.logging;
     requires java.prefs;
     requires jakarta.json;
-    requires org.apache.maven.resolver;
-    requires org.apache.maven.resolver.spi;
-    requires org.apache.maven.resolver.impl;
-    requires org.apache.maven.resolver.supplier;
-    requires org.apache.maven.resolver.util;
 
     opens com.oracle.javafx.scenebuilder.app to javafx.fxml;
     opens com.oracle.javafx.scenebuilder.app.about to javafx.fxml;
@@ -58,7 +50,12 @@ module com.gluonhq.scenebuilder.app {
     opens com.oracle.javafx.scenebuilder.app.util to javafx.fxml;
     opens com.oracle.javafx.scenebuilder.app.welcomedialog;
 
+    // This generates a compile-time warning. However, without opening the package, we can't load
+    // the resource from it.
+    opens com.oracle.javafx.scenebuilder.app.css;
+
     uses com.oracle.javafx.scenebuilder.kit.i18n.spi.I18NResourcesProvider;
+    uses jakarta.json.spi.JsonProvider;
 
     exports com.oracle.javafx.scenebuilder.app;
     exports com.oracle.javafx.scenebuilder.app.menubar;
